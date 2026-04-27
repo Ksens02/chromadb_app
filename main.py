@@ -64,6 +64,16 @@ def get_documents():
         output.append({results["ids"][i]: results["documents"][i]})
     return output
 
+@app.get("/search")
+def search(query:str):
+    results = collection.query(query_texts=[query], n_results=5)
+    result_list = []
+    for i in range(len(results["ids"][0])):
+        result_list.append({results["ids"][0][i]: results["documents"][0][i]})
+    return result_list
+
+
+
 
 
 app.mount("/", StaticFiles(directory="static", html=True), name="static")

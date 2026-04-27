@@ -52,5 +52,10 @@ collection.add(
 )
 
 # Query for all information in the collection
-results = collection.get()
-print(results["ids"])
+# results = collection.get()
+# print(results["ids"])
+
+query = "What is happening in science?"
+# This line finds which 5 documents are closest to the query
+results = collection.query(query_texts = [query],n_results = 5)
+print(results)
